@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpookyCTF-2</title>
+  <style>
+    :root{
+      --bg1:#06030a;
+      --bg2:#190911;
+      --card:#0f0b12;
+      --accent:#ff7a2d;
+      --muted:#d7dfe8;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--muted);background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,122,45,0.06) 0%, transparent 12%),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+    .card{
+      width:100%;max-width:680px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.16));
+      border-radius:14px;padding:28px;box-shadow:0 20px 80px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.03);
+      display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;
+    }
+    .left{
+      background:linear-gradient(180deg,#ff8a2c,#ff5b00);border-radius:12px;padding:18px;color:#111;text-align:center;
+      box-shadow:0 8px 30px rgba(255,90,10,0.12);
+    }
+    .pumpkin{font-size:56px;margin-bottom:8px}
+    h1{font-size:22px;margin:0;color:var(--accent);text-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    .lead{margin-top:6px;color:#fff9e6;font-size:13px}
+    form{display:block}
+    label{display:block;color:#c9d8ee;font-size:13px;margin-bottom:6px;margin-top:8px}
+    input[type=text], input[type=password]{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:rgba(255,255,255,0.02);color:var(--muted);outline:none;box-sizing:border-box;
+    }
+    .btn{margin-top:12px;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#ff9b4a);
+      color:#111;font-weight:800;cursor:pointer}
+    small.hint{display:block;margin-top:10px;color:#cbd8f0;font-size:12px}
+    .foot{grid-column:1 / -1;margin-top:12px;color:#b6c6da;font-size:13px}
+    .decor{opacity:0.12;position:absolute;right:36px;top:12px;font-size:160px;pointer-events:none;filter:blur(3px)}
+    @media (max-width:720px){
+      .card{grid-template-columns:1fr; padding:18px}
+      .decor{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+   <div>
+        <h1 id="title">SpookyCTF</h1>
+        <form id="loginForm" action="login.php" method="post" autocomplete="off" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="admin" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="password" required />
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <button type="submit" class="btn">Login</button>
+            <div id="status" aria-live="polite" style="min-width:180px"></div>
+          </div>
+
+          <small class="hint">Just Login And Analyze the Website.</small>
+        </form>
+      </div>
+      <div class="decor" aria-hidden="true">🕸️</div>
+    </div>
+  </div>
+</body>
+</html>
